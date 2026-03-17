@@ -7,9 +7,9 @@ import Contact from '../components/Contact';
 
 const LandingPage = () => {
   return (
-    <div className='bg-primary min-h-screen container mx-auto py-5 flex flex-col justify-between'>
+    <div className='bg-primary min-h-screen container mx-auto py-5  flex flex-col justify-between'>
 
-      <div className='flex justify-between px-5 lg:px-0'>
+      <div className='flex justify-between lg:px-0 px-5'>
         <Intro />
         <TodayDate />
       </div>
@@ -18,7 +18,7 @@ const LandingPage = () => {
         <Heading />
       </div>
 
-      <div className='flex justify-between px-5 lg:px-0'>
+      <div className='flex justify-between lg:px-0 px-5'>
         <Location />
         <Contact />
       </div>
