@@ -1,5 +1,6 @@
 import React from 'react';
-import { motion } from 'motion/react';
+import { AnimatePresence, motion } from 'motion/react';
+import hello from '../assets/images/helllo.jpg'
 
 const Heading = () => {
     return (
@@ -11,7 +12,7 @@ const Heading = () => {
                     duration: 0.5,
                     ease: [0.16, 1, 0.3, 1]
                 }}
-                className='font-extrabold text-4xl md:text-7xl lg:text-9xl uppercase leading-none flex items-center gap-2'>
+                className='font-extrabold text-5xl md:text-7xl lg:text-9xl uppercase leading-none flex items-center gap-2'>
                 port
                 <motion.span
                     initial={{
@@ -35,9 +36,16 @@ const Heading = () => {
                     }}
                     className='inline-block h-[1em] bg-black rounded-lg md:rounded-xl shrink-0 overflow-hidden'
                 >
-                    <img
-                        className='className="h-full w-full object-cover'
-                        src="https://imgs.search.brave.com/wL2kmYtvmijFVjWaSwLG1-Ynz9eMdVEjifDqeUh17hU/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly93d3cu/aW1nLWNvbm5lY3Qu/Y29tL2ltYWdlcy9J/TUctbW9iaWxlLWhl/cm8tdGFnLXJldmlz/ZWQtMy1vcHRpbWl6/ZWQuanBn" alt="" />
+
+                    <AnimatePresence >
+                        <motion.img
+                            initial={{ opacity: 0, filter: "blur(12px)",}}
+                            animate={{ opacity: 1, filter: "blur(0px)",}}
+                            exit={{ opacity: 0, filter: "blur(12px)", }}
+                            className='className="h-full w-full object-cover border border-black'
+                            src={ hello} alt="" />
+                    </AnimatePresence>
+
                 </motion.span>
                 folio
             </motion.h1>
