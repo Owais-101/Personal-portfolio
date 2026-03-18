@@ -1,11 +1,12 @@
 import React from 'react';
 import { motion } from 'motion/react';
+import { Link } from 'react-router';
 
 const NavOne = () => {
 
     const navOneData = [
-        { label: "Projects" },
-        { label: "Tech Stack" },
+        { label: "Projects", path: "/projects" },
+        { label: "Tech Stack", path: "/projects" },
     ]
 
     return (
@@ -13,8 +14,8 @@ const NavOne = () => {
             {navOneData.map((item, i) => (
                 <motion.div
                     key={i}
-                    initial={{ y: 50, opacity: 0, filter: "blur(12px)", visibility:"hidden" }}
-                    animate={{ y: 0, opacity: 1, filter: "blur(0px)", visibility:"visible" }}
+                    initial={{ y: 50, opacity: 0, filter: "blur(12px)", visibility: "hidden" }}
+                    animate={{ y: 0, opacity: 1, filter: "blur(0px)", visibility: "visible" }}
                     transition={{ duration: 0.5, delay: 2.5 + i * 0.2, ease: [0.16, 1, 0.3, 1] }}
                 >
                     {/* hover wrapper */}
@@ -30,7 +31,7 @@ const NavOne = () => {
 
                         {/* top text */}
                         <motion.h2
-                            variants={{ initial: { y: 0}, hover: { y: "-100%", } }}
+                            variants={{ initial: { y: 0 }, hover: { y: "-100%", } }}
                             transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
                             className='text-xl md:text-2xl lg:text-4xl font-body uppercase absolute top-0 left-0 w-full'>
                             {item.label}
@@ -43,6 +44,8 @@ const NavOne = () => {
                             className='text-xl md:text-2xl lg:text-4xl font-body uppercase absolute top-0 left-0 w-full'>
                             {item.label}
                         </motion.h2>
+
+                        <Link to={item.path} className='absolute inset-0' />
 
                     </motion.div>
                 </motion.div>
