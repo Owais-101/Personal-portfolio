@@ -2,7 +2,7 @@ import React from 'react';
 import textortion from '../assets/images/textortion.png';
 import { motion, spring } from 'motion/react';
 import { MoveRight } from 'lucide-react';
-import TodayDate from '../components/Date';
+import SectionHeading from '../components/SectionHeading';
 
 const Projects = () => {
 
@@ -43,10 +43,11 @@ const Projects = () => {
 
     return (
         <div className='w-full min-h-screen container mx-auto px-5 lg:py-10 py-10 lg:p-0'>
-            <div>
-                <h1 className='font-body text-4xl lg:text-6xl font-extrabold uppercase text-center md:text-start'>Projects</h1>
-            </div>
-            <div className='w-full bg-[#111111]/10 h-px my-5 md:my-7'></div>
+
+            <SectionHeading
+                sectionHeading={"Projects"}
+                sectionDesc={"Showcase of skills here, with live projects ."}
+            />
 
             {/* Projects Container */}
             <motion.div className='grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-5'>
@@ -78,7 +79,7 @@ const Projects = () => {
                                             transition: { duration: 0.1, type: "spring", damping: 6, stiffness: 150 }
                                         },
                                     }}
-                                    className='absolute text-xl text-white bg-black px-4 py-1.5 rounded-md translate-y-10 opacity-0
+                                    className='absolute text-xl text-black bg-primary px-4 py-1.5 rounded-md translate-y-10 opacity-0
                                 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-400 ease-out flex items-center gap-2'
                                 >
                                     Link <span><MoveRight />
@@ -93,7 +94,7 @@ const Projects = () => {
                                 <h1 className='text-xl md:text-2xl font-extrabold uppercase'>{project.title}</h1>
                                 <p className='text-black/40 text-sm lg:text-base'>{project.desc}</p>
                                 <div className='flex gap-3 text-sm md:text-base font-sans'>
-                                    {project.techStack.map((stack,i)=>(
+                                    {project.techStack.map((stack, i) => (
                                         <span key={i} className='text-black border-b border-black/70'>{stack}</span>
                                     ))}
                                 </div>

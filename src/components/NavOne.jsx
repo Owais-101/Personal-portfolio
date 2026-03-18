@@ -6,7 +6,7 @@ const NavOne = () => {
 
     const navOneData = [
         { label: "Projects", path: "/projects" },
-        { label: "Tech Stack", path: "/projects" },
+        { label: "Tech Stack", path: "/tech-stack" },
     ]
 
     return (
